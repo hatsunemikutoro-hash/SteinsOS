@@ -34,6 +34,27 @@ The long-term vision is to develop a comfortable, computer-like environment with
 - Full USB keyboard support
 - Full USB mouse support
 
+## How to Use
+
+### Requirements
+- ESP32-S3 WROOM-1
+- ILI9341 TFT Display (240×320, SPI)
+- PlatformIO
+- Visual Studio Code (or any compatible IDE)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/hatsunemikutoro-hash/SteinsOS.git
+   ```
+2. Open the project in VS Code with PlatformIO.
+3. Connect the ESP32-S3 and the ILI9341 display.
+4. Build and upload the firmware using PlatformIO.
+
+### Note
+Steins OS is currently under development. Features and requirements may change over time.
+
 ## Contributing
 
 Steins OS is an open-source project, and contributions are welcome!
