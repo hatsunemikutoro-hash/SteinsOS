@@ -1,10 +1,9 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ILI9341.h>
 #include <cstdint>
-#include "headers/graphics.h"
-#include "HardwareSerial.h"
+#include "graphics.h"
 #include "freertos/idf_additions.h"
-#include "headers/keyboard.h"
+#include "keyboard.h"
 #include "projdefs.h"
 
 #define TEXT_SIZE 2

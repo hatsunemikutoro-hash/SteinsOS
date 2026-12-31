@@ -5,8 +5,8 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 
-#include "headers/keyboard.h"
-#include "headers/graphics.h"
+#include "keyboard.h"
+#include "graphics.h"
 
 bool Serialdebug = true;
 QueueHandle_t keyQueue;

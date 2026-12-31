@@ -1,4 +1,4 @@
-#include "headers/keyboard.h"
+#include "keyboard.h"
 
 void readSerial(void *parameter) {
   bool debug = *(bool*)parameter;
