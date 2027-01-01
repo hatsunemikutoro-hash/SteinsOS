@@ -8,4 +8,5 @@
 #define RED 0xF800
 #define CYAN 0x07FF
 
+#define TERMINAL_BUFFER 80
 #endif

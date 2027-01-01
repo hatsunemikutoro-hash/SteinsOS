@@ -12,10 +12,24 @@
 
 extern Adafruit_ILI9341 tft;
 
+CommandResult help();
+CommandResult fetch();
+CommandResult clear();
+
+ShellCommand commands[] = {
+    {"help", help},
+    {"fetch", fetch},
+    {"clear", clear}
+};
+
+size_t commandsSize = sizeof(commands) / sizeof(commands[0]);
+
 CommandResult help() {
     try {
         tft.setTextColor(GREEN);
-        tft.write("-> help.\n -> fetch \n");
+        for (size_t i = 0; i < commandsSize; i++) {
+            tft.println(commands[i].name);
+        }
         return SUCCESS;
     } catch (...) {
         return ERROR;
@@ -45,13 +59,20 @@ CommandResult fetch() {
     }
 }   
 
-ShellCommand commands[] = {
-    {"help", help},
-    {"fetch", fetch}
-};
+CommandResult clear() {
+    try {
+        tft.fillScreen(BLACK);
+        tft.setCursor(0,0);
+        tft.setTextColor(CYAN);
+        tft.write("Skuld shell v0.1 type - help or any command\n");
+        tft.setTextColor(ORANGE);
+        return SUCCESS;
+    } catch (...) {
+        return ERROR;
+    }
+}
 
 CommandResult execute(std::string input) {
-    size_t commandsSize = sizeof(commands) / sizeof(commands[0]);
 
     if (input.empty()) return SUCCESS;
 

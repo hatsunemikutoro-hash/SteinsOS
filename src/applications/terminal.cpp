@@ -11,6 +11,7 @@ void TerminalDesktop(void *parameter) {
 
   KeyEvent event;
   std::string input;
+  input.reserve(TERMINAL_BUFFER);
 
   tft.setTextColor(ORANGE);
 
@@ -21,36 +22,38 @@ void TerminalDesktop(void *parameter) {
 
         if (event.character == '\r') {
 
-          tft.write('\n');
+            tft.write('\n');
 
-          CommandResult result = execute(input);
+            CommandResult result = execute(input);
 
-          Serial.println(result);
-          Serial.println(input.c_str());
+            Serial.println(result);
+            Serial.println(input.c_str());
 
-          input.erase(input.begin(), input.end());
-          tft.setTextColor(ORANGE);
+            input.erase(input.begin(), input.end());
+            tft.setTextColor(ORANGE);
         }
 
         else if ((int)event.character == 8) {
-          int16_t width = 6 * TEXT_SIZE;
-          int16_t height = 8 * TEXT_SIZE;
+            int16_t width = 6 * TEXT_SIZE;
+            int16_t height = 8 * TEXT_SIZE;
           
-          int16_t cursorX = tft.getCursorX();
-          int16_t cursorY = tft.getCursorY();
+            int16_t cursorX = tft.getCursorX();
+            int16_t cursorY = tft.getCursorY();
           
           if (!input.empty()) {
             input.pop_back();
+            tft.fillRect(cursorX - width, cursorY, width, height, BLACK);
           }
-          
-          tft.fillRect(cursorX - width, cursorY, width, height, BLACK);
           
           if (cursorX > 0) {
             tft.setCursor(cursorX - width, cursorY);
           }
         } else {
-          tft.write(event.character);
-          input.push_back(event.character);
+            if (input.size() < TERMINAL_BUFFER) {
+                tft.write(event.character);
+                input.push_back(event.character);
+            }
+            
         }
       }
     }
