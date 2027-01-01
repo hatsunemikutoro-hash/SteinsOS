@@ -52,6 +52,9 @@ ShellCommand commands[] = {
 
 CommandResult execute(std::string input) {
     size_t commandsSize = sizeof(commands) / sizeof(commands[0]);
+
+    if (input.empty()) return SUCCESS;
+
     for (size_t i = 0; i < commandsSize; i++) {
         if (strcmp(input.c_str(), commands[i].name) == 0) {
             CommandResult result = commands[i].command();
