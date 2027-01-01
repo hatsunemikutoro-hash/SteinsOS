@@ -1,12 +1,17 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ILI9341.h>
+
 #include <cstdint>
-#include "graphics.h"
+#include "HardwareSerial.h"
 #include "freertos/idf_additions.h"
-#include "keyboard.h"
 #include "projdefs.h"
 
-#define TEXT_SIZE 2
+#include <string>
+
+#include "keyboard.h"
+#include "graphics.h"
+#include "config.h"
+#include "shell.h"
 
 Adafruit_ILI9341 tft(10, 9, 11, 12, 8);
 
@@ -18,12 +23,13 @@ void drawText(int16_t x, int16_t y, const char *string) {
 } 
 
 void TerminalDesktop(void *parameter) {
-  tft.fillScreen(ILI9341_BLACK);
+  tft.fillScreen(BLACK);
   tft.setTextSize(TEXT_SIZE);
 
   KeyEvent event;
+  std::string input;
 
-  tft.setTextColor(ILI9341_ORANGE);
+  tft.setTextColor(ORANGE);
 
   while (true) {
     
@@ -31,7 +37,16 @@ void TerminalDesktop(void *parameter) {
       if (event.pressed) {
 
         if (event.character == '\r') {
+
           tft.write('\n');
+
+          CommandResult result = execute(input);
+
+          Serial.println(result);
+          Serial.println(input.c_str());
+
+          input.erase(input.begin(), input.end());
+          tft.setTextColor(ORANGE);
         }
 
         else if ((int)event.character == 8) {
@@ -41,13 +56,16 @@ void TerminalDesktop(void *parameter) {
           int16_t cursorX = tft.getCursorX();
           int16_t cursorY = tft.getCursorY();
 
-          tft.fillRect(cursorX - width, cursorY, width, height, ILI9341_BLACK);
+          input.pop_back();
+
+          tft.fillRect(cursorX - width, cursorY, width, height, BLACK);
           
           if (cursorX > 0) {
             tft.setCursor(cursorX - width, cursorY);
           }
         } else {
           tft.write(event.character);
+          input.push_back(event.character);
         }
       }
     }
@@ -60,7 +78,7 @@ void TerminalDesktop(void *parameter) {
 void bootScreen(void *parameter) {
   tft.begin();
   tft.setRotation(3);
-  tft.fillScreen(ILI9341_BLACK);
+  tft.fillScreen(BLACK);
 
   tft.drawRGBBitmap(70, 96, logo_os, 181, 49);
 
