@@ -25,6 +25,8 @@ void drawText(int16_t x, int16_t y, const char *string) {
 void TerminalDesktop(void *parameter) {
   tft.fillScreen(BLACK);
   tft.setTextSize(TEXT_SIZE);
+  tft.setTextColor(CYAN);
+  tft.write("Skuld shell v0.1 type - help or any command\n");
 
   KeyEvent event;
   std::string input;

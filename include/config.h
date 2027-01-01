@@ -6,5 +6,6 @@
 #define BLACK ILI9341_BLACK
 #define GREEN 0x07E0
 #define RED 0xF800
+#define CYAN 0x07FF
 
 #endif
